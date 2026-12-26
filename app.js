@@ -28,6 +28,7 @@ const thresholdDate = Date.now() - NEW_THRESHOLD_MS;
 
 const DEFAULT_COMMENT = '—';
 const MEMORY_TYPE = 'memories';
+const SHOW_MEMORIES_UI = false;
 const TYPE_MODS_QUERY_PARAMETER = 'type';
 
 const cardsObserver = new IntersectionObserver((entries) => {
@@ -66,7 +67,7 @@ async function initApp() {
         ]);
 
         appsettings = appsettingsJson;
-        appsettings.types.push(MEMORY_TYPE);
+        if (SHOW_MEMORIES_UI) appsettings.types.push(MEMORY_TYPE);
 
         translations = translationsJson
 
@@ -84,21 +85,48 @@ async function initApp() {
         initGallery();
         initControls();
         initSearch();
+        initBackToTop();
+        syncFooterHeight();
 
     } catch (err) {
         console.error("Internal server error:", err);
     }
 }
 
+function initBackToTop() {
+    const catalog = document.querySelector('main');
+    const button = document.getElementById('back-to-top');
+    const updateVisibility = () => {
+        button.hidden = catalog.scrollTop < 150;
+    };
+
+    catalog.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
+
+    button.addEventListener('click', () => {
+        catalog.focus({ preventScroll: true });
+        catalog.scrollTo({ top: 0 });
+        if (location.hash.startsWith('#section-')) {
+            history.replaceState(history.state, '', location.pathname + location.search);
+        }
+    });
+}
+
+function syncFooterHeight() {
+    const footer = document.querySelector('.footer');
+    const observer = new ResizeObserver(([entry]) => {
+        footer.style.minHeight = `${entry.borderBoxSize[0].blockSize}px`;
+    });
+    observer.observe(document.querySelector('.header'), { box: 'border-box' });
+}
+
 function setTitleAndFooter() {
     const year = new Date().getFullYear();
     const titleText = appsettings.title;
 
-    const mainTitle = document.getElementById('main-title');
     const footer = document.getElementById('footer-copyright');
 
     document.title = titleText;
-    mainTitle.textContent = titleText;
     footer.textContent = `© ${year} ${titleText}`;
 }
 
@@ -218,8 +246,6 @@ function fillCardData(cardLink, item) {
         day: 'numeric'
     });
 
-    const userComment = item.comment ? (currentLang === RU_LANGUAGE ? item.comment.ru : item.comment.en) : DEFAULT_COMMENT;
-
     const statsOverlay = document.createElement('div');
     statsOverlay.className = 'item-stats-overlay';
     
@@ -228,11 +254,17 @@ function fillCardData(cardLink, item) {
             <span class="stats-label">${statsText.added}</span>
             <span class="stats-value">${formattedDate}</span>
         </div>
-        <div class="stats-item">
-            <span class="stats-label">${statsText.comment}</span>
-            <span class="stats-value comment-text">«${userComment}»</span>
-        </div>
     `;
+
+    if (SHOW_MEMORIES_UI) {
+        statsOverlay.insertAdjacentHTML('beforeend', `
+            <div class="stats-item">
+                <span class="stats-label">${statsText.comment}</span>
+                <span class="stats-value comment-text"></span>
+            </div>
+        `);
+        statsOverlay.querySelector('.comment-text').textContent = `«${item.comment?.[currentLang] || DEFAULT_COMMENT}»`;
+    }
     
     coverWrap.appendChild(statsOverlay);
 
@@ -271,6 +303,10 @@ function applyTranslations() {
     });
     
     update(['no-results-message'], t.noResults);
+
+    const backToTop = document.getElementById('back-to-top');
+    backToTop.title = t.backToTop;
+    backToTop.setAttribute('aria-label', t.backToTop);
 
     appsettings.links.forEach(link => {
         update([link.id], t.links[link.id]);
@@ -460,10 +496,11 @@ function initSearch() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialTerm = urlParams.get('search');
-    const memoriesType = urlParams.get(MEMORY_TYPE) === 'true';
+    // Keep shared links with ?memories=true working while the control is hidden.
+    typeMods[MEMORY_TYPE] = urlParams.get(MEMORY_TYPE) === 'true';
     const selectedTypes = urlParams.getAll(TYPE_MODS_QUERY_PARAMETER);
     appsettings.types.forEach(type => {
-        setTypeActive(type, type === MEMORY_TYPE ? memoriesType : selectedTypes.includes(type));
+        setTypeActive(type, type === MEMORY_TYPE ? typeMods[MEMORY_TYPE] : selectedTypes.includes(type));
     });
     
     const toggleClearButton = (term) => {

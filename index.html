@@ -14,31 +14,34 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <div class="controls-wrapper">
-            <button id="lang-toggle" class="control-btn"></button>
-            <button id="theme-toggle" class="control-btn"></button>
-        </div>
-
         <header class="header">
-            <h1 id="main-title"></h1>
-            
             <div class="nav-wrapper">
                 <nav class="nav-links" id="categories-links"></nav>
-                
-                <div class="search-wrapper" id="search-wrapper-container">
-                    <div class="search-container">
-                        <input type="text" id="items-search" placeholder="...">
-                        <button id="clear-search" class="clear-btn">&times;</button>
-                    </div>
+                <div class="search-wrapper" id="search-wrapper-container"></div>
+                <div class="search-container">
+                    <input type="text" id="items-search" placeholder="...">
+                    <button id="clear-search" class="clear-btn">&times;</button>
+                </div>
+                <div class="controls-wrapper">
+                    <button id="lang-toggle" class="control-btn"></button>
+                    <button id="theme-toggle" class="control-btn"></button>
                 </div>
             </div>
         </header>
 
-        <main class="container" id="main-container">
-            <div class="no-results-message" id="no-results-message" style="display: none;"></div>
+        <main tabindex="-1">
+            <div class="container" id="main-container">
+                <div class="no-results-message" id="no-results-message" style="display: none;"></div>
+            </div>
         </main>
 
         <footer class="footer">
+            <button type="button" class="back-to-top" id="back-to-top" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7"/>
+                </svg>
+            </button>
             <div class="footer-content">
                 <p class="footer-copyright" id="footer-copyright"></p>
                 <div class="footer-links" id="footer-links"></div>

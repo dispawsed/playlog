@@ -1,0 +1,60 @@
+{
+    "en": {
+        "links": {
+            "footer-source-code": "Source code"
+        },
+        "categories": {
+            "recommended": "🔥 Recommended",
+            "doing-now": "🕹️ Doing right now",
+            "want-to-do": "⏳ Want to do",
+            "not-recommended": "👎 Not recommended"
+        },
+        "itemStats": {
+            "added": "Added",
+            "comment": "Comment"
+        },
+        "newLabel": "New",
+        "searchPlaceholder": "Placeholder",
+        "noResults": "No results",
+        "types": {
+            "first-type": {
+                "tooltip": "First type",
+                "icon": "1️⃣"
+            },
+            "second-type": {
+                "tooltip": "Second type",
+                "icon": "2️⃣"
+            }
+        },
+        "memoriesType": "Memories mode"
+    },
+    "ru": {
+        "links": {
+            "footer-source-code": "Исходный код"
+        },
+        "categories": {
+            "recommended": "🔥 Рекомендую",
+            "doing-now": "🕹️ Делаю в данный момент",
+            "want-to-do": "⏳ Хочу сделать",
+            "not-recommended": "👎 Не рекомендую"
+        },
+        "itemStats": {
+            "added": "Добавлено",
+            "comment": "Комментарий"
+        },
+        "newLabel": "Новое",
+        "searchPlaceholder": "Заглушка",
+        "noResults": "Нет результата",
+        "types": {
+            "first-type": {
+                "tooltip": "Первый тип",
+                "icon": "1️⃣"
+            },
+            "second-type": {
+                "tooltip": "Второй тип",
+                "icon": "2️⃣"
+            }
+        },
+        "memoriesType": "Режим впечатлений"
+    }
+}

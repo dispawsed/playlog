@@ -1,1 +1,1 @@
-# dispawsed's log template
+# dispawsed's playlog

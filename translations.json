@@ -1,58 +1,70 @@
 {
     "en": {
         "links": {
-            "footer-source-code": "Source code"
+            "footer-source-code": "Source code",
+            "footer-steam-profile": "Steam profile",
+            "footer-steam-wishlist": "Steam wishlist"
         },
         "categories": {
             "recommended": "🔥 Recommended",
-            "doing-now": "🕹️ Doing right now",
-            "want-to-do": "⏳ Want to do",
+            "playing-now": "🕹️ Playing right now",
+            "want-to-play": "⏳ Want to play",
             "not-recommended": "👎 Not recommended"
         },
         "itemStats": {
-            "added": "Added",
-            "comment": "Comment"
+            "added": "Updated at",
+            "comment": "Memories"
         },
         "newLabel": "New",
-        "searchPlaceholder": "Placeholder",
-        "noResults": "No results",
+        "searchPlaceholder": "Game name...",
+        "noResults": "Games not found",
         "types": {
-            "first-type": {
-                "tooltip": "First type",
-                "icon": "1️⃣"
+            "single-player": {
+                "tooltip": "Single-player",
+                "icon": "👤"
             },
-            "second-type": {
-                "tooltip": "Second type",
-                "icon": "2️⃣"
+            "co-op": {
+                "tooltip": "Сo-op",
+                "icon": "🤝"
+            },
+            "multi-player": {
+                "tooltip": "Multi-player",
+                "icon": "👥"
             }
         },
         "memoriesType": "Memories mode"
     },
     "ru": {
         "links": {
-            "footer-source-code": "Исходный код"
+            "footer-source-code": "Исходный код",
+            "footer-steam-profile": "Профиль Steam",
+            "footer-steam-wishlist": "Список желаемого Steam"
         },
         "categories": {
             "recommended": "🔥 Рекомендую",
-            "doing-now": "🕹️ Делаю в данный момент",
-            "want-to-do": "⏳ Хочу сделать",
+            "playing-now": "🕹️ Играю в данный момент",
+            "want-to-play": "⏳ Хочу поиграть",
             "not-recommended": "👎 Не рекомендую"
         },
         "itemStats": {
-            "added": "Добавлено",
-            "comment": "Комментарий"
+            "added": "Обновлена",
+            "comment": "Впечатления"
         },
-        "newLabel": "Новое",
-        "searchPlaceholder": "Заглушка",
-        "noResults": "Нет результата",
+        "newLabel": "Новая",
+        "searchPlaceholder": "Название игры...",
+        "noResults": "Игры не найдены",
         "types": {
-            "first-type": {
-                "tooltip": "Первый тип",
-                "icon": "1️⃣"
+            "single-player": {
+                "tooltip": "Одиночная",
+                "icon": "👤"
             },
-            "second-type": {
-                "tooltip": "Второй тип",
-                "icon": "2️⃣"
+            "co-op": {
+                "tooltip": "Кооператив",
+                "icon": "🤝"
+            },
+            "multi-player": {
+                "tooltip": "Многопользовательская",
+                "icon": "👥"
             }
         },
         "memoriesType": "Режим впечатлений"

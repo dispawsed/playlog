@@ -16,7 +16,7 @@
             "comment": "Memories"
         },
         "newLabel": "New",
-        "searchPlaceholder": "Game name...",
+        "searchPlaceholder": "Game name",
         "noResults": "Games not found",
         "types": {
             "single-player": {
@@ -51,7 +51,7 @@
             "comment": "Впечатления"
         },
         "newLabel": "Новая",
-        "searchPlaceholder": "Название игры...",
+        "searchPlaceholder": "Название игры",
         "noResults": "Игры не найдены",
         "types": {
             "single-player": {
